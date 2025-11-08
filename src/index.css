@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* DaisyUI plugin */
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+/* Custom theme */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #632EE3;
+  --color-secondary: #9F62F2;
+}
+
+  .btn-primary {
+    @apply text-white border-none bg-gradient-to-r from-[#632EE3] to-[#9F62F2];
+  }
+
+  .btn-primary:hover {
+    @apply brightness-110;
+  }
+
