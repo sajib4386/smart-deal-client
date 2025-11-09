@@ -12,13 +12,18 @@ const ProductDetails = () => {
 
     // Bids Data Load
     useEffect(() => {
-        fetch(`http://localhost:3000/products/bids/${productId}`)
+        fetch(`http://localhost:3000/products/bids/${productId}`, {
+            // JWT Headers
+            headers: {
+                authorization: `Bearer ${user.accessToken}`
+            }
+        })
             .then(res => res.json())
             .then(data => {
                 console.log('bids for this product', data)
                 setBids(data)
             })
-    }, [productId])
+    }, [productId,user])
 
     // Modal Handler
     const handleBidModal = () => {
@@ -156,53 +161,54 @@ const ProductDetails = () => {
                             <tr>
                                 <th>Sl No </th>
                                 <th>Product</th>
-                                <th>Seller</th>
+                                <th>Buyer</th>
                                 <th>Bid Price</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
+
                         <tbody>
-                            {/* row 1 */}
                             {
-                                bids.map((bid, index) => <tr>
-                                    <th>{index + 1}</th>
-                                    <td>
-                                        <div className="flex items-center gap-3">
-                                            <div className="avatar">
-                                                <div className="mask mask-squircle h-12 w-12">
-                                                    <img
-                                                        src={image}
-                                                        alt="Avatar Tailwind CSS Component" />
+                                bids.map((bid, index) => (
+                                    <tr key={bid._id}>
+                                        <th>{index + 1}</th>
+                                        <td>
+                                            <div className="flex items-center gap-3">
+                                                <div className="avatar">
+                                                    <div className="mask mask-squircle h-12 w-12">
+                                                        <img src={image} alt="Product" />
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div className="font-bold">{title}</div>
+                                                    <div className="text-sm opacity-50">${price_min} - ${price_max}</div>
                                                 </div>
                                             </div>
-                                            <div>
-                                                <div className="font-bold">{title}</div>
-                                                <div className="text-sm opacity-50">{price_min} - {price_max}</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div className="flex items-center gap-3">
-                                            <div className="avatar">
-                                                <div className="mask mask-squircle h-12 w-12">
-                                                    <img
-                                                        src={seller_image}
-                                                        alt="Avatar Tailwind CSS Component" />
+                                        </td>
+                                        {/* Buyer Info */}
+                                        <td>
+                                            <div className="flex items-center gap-3">
+                                                <div className="avatar placeholder">
+                                                    <div className="bg-neutral text-neutral-content rounded-full w-12">
+                                                        <span>{bid.buyer_name?.[0]?.toUpperCase()}</span>
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <div className="font-bold">{bid.buyer_name}</div>
+                                                    <div className="text-sm opacity-50">{bid.buyer_email}</div>
                                                 </div>
                                             </div>
-                                            <div>
-                                                <div className="font-bold">{seller_name}</div>
-                                                <div className="text-sm opacity-50">Creats by: {email}</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{bid.bid_price}</td>
-                                    <th>
-                                        <button className="btn btn-ghost btn-xs">details</button>
-                                    </th>
-                                </tr>)
+                                        </td>
+                                        <td>${bid.bid_price}</td>
+                                        <th>
+                                            <button className="btn btn-ghost btn-xs">details</button>
+                                        </th>
+                                    </tr>
+                                ))
                             }
                         </tbody>
+
+
                     </table>
                 </div>
             </div>
@@ -210,4 +216,4 @@ const ProductDetails = () => {
     )
 }
 
-export default ProductDetails 
+export default ProductDetails

@@ -22,6 +22,7 @@ const NavBar = () => {
             user && <>
                 <li className=' text-xl font-semibold'><NavLink to="/myproducts">My Products</NavLink></li>
                 <li className=' text-xl font-semibold'><NavLink to="/mybids">My Bids</NavLink></li>
+                <li className=' text-xl font-semibold'><NavLink to="/createproduct">Create Product</NavLink></li>
             </>
         }
     </>

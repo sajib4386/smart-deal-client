@@ -1,20 +1,41 @@
 import React, { use, useEffect, useState } from 'react'
 import { AuthContext } from '../../AuthContext/AuthContext'
 import Swal from 'sweetalert2';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const MyBids = () => {
   const { user } = use(AuthContext)
   const [bids, setBids] = useState([]);
+  const axiosSecure = useAxiosSecure()
 
+
+
+  // System 1
   useEffect(() => {
-    if (user?.email) {
-      fetch(`http://localhost:3000/bids?email=${user.email}`)
-        .then(res => res.json())
-        .then(data => {
-          setBids(data)
-        })
-    }
-  }, [user?.email])
+    axiosSecure.get(`bids?email=${user.email}`)
+      .then(data => {
+        setBids(data.data)
+      })
+  }, [user, axiosSecure])
+
+
+
+  // System 2
+
+  // useEffect(() => {
+  //   if (user?.email) {
+  //     fetch(`http://localhost:3000/bids?email=${user.email}`,{
+  //       // JWT Headers
+  //       headers: {
+  //         authorization:`Bearer ${user.accessToken}`
+  //       }
+  //     })
+  //       .then(res => res.json())
+  //       .then(data => {
+  //         setBids(data)
+  //       })
+  //   }
+  // }, [user?.email])
 
   const handleDeleteBid = (_id) => {
     Swal.fire({
@@ -27,23 +48,23 @@ const MyBids = () => {
       confirmButtonText: "Yes, delete it!"
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/bids/${_id}`,{
+        fetch(`http://localhost:3000/bids/${_id}`, {
           method: 'DELETE',
         })
-        .then(res => res.json())
-        .then(data => {
-          if(data.deletedCount){
-            Swal.fire({
-              title: "Deleted!",
-              text: "Your file has been deleted.",
-              icon: "success"
-            });
+          .then(res => res.json())
+          .then(data => {
+            if (data.deletedCount) {
+              Swal.fire({
+                title: "Deleted!",
+                text: "Your file has been deleted.",
+                icon: "success"
+              });
 
-            const remainingBids = bids.filter(bid => bid._id !== _id)
-            setBids(remainingBids)
-          }
-        })
-        
+              const remainingBids = bids.filter(bid => bid._id !== _id)
+              setBids(remainingBids)
+            }
+          })
+
       }
     });
   }

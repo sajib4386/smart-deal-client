@@ -8,13 +8,12 @@ import Home from './Components/Home/Home';
 import AllProducts from './Components/AllProducts/AllProducts';
 import AuthProvider from './AuthProvider/AuthProvider';
 import Register from './Components/Register/Register';
-import MyProduct from './Components/MyProduct/MyProducts';
-import MyBid from './Components/MyBid/MyBids';
 import Login from './Components/Login/Login';
 import PrivateRoute from './PrivateRout/PrivateRout';
 import MyProducts from './Components/MyProduct/MyProducts';
 import MyBids from './Components/MyBid/MyBids';
 import ProductDetails from './Components/ProductDetails/ProductDetails';
+import CreateProduct from './Components/CreateProduct/CreateProduct';
 
 const router = createBrowserRouter([
   {
@@ -50,7 +49,11 @@ const router = createBrowserRouter([
       {
         path: "/product-details/:id",
         loader:({params}) => fetch(`http://localhost:3000/products/${params.id}`),
-        Component: ProductDetails
+       element: <PrivateRoute><ProductDetails></ProductDetails></PrivateRoute>
+      },
+      {
+        path:"/createproduct",
+        element:<PrivateRoute><CreateProduct></CreateProduct></PrivateRoute>
       }
     ]
   },
